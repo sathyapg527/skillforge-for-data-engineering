@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillForge for Data Engineering</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <aside>
+    <div class="brand">
+      <div class="brand-topline">
+        <div>
+          <h1>SkillForge</h1>
+          <p>For Data Engineering</p>
+        </div>
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          type="button"
+          onclick="toggleTheme()"
+          aria-label="Switch to light theme"
+          title="Switch to light theme"
+        >
+          <span id="themeToggleIcon" aria-hidden="true">☼</span>
+          <span id="themeToggleLabel">Light mode</span>
+        </button>
+      </div>
+      <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-label">
+        <span id="progressText">0 / 43 classes</span>
+        <span id="progressPct">0%</span>
+      </div>
+    </div>
+    <button class="skill-btn" id="roadmapNavBtn" onclick="showRoadmap()">
+      <span>⌂ Learning Home</span>
+    </button>
+    <div id="skillNav"></div>
+    <div class="sidebar-footer">
+      <button class="btn btn-ghost sidebar-reset-button" onclick="resetProgress()">Reset Progress</button>
+    </div>
+  </aside>
+
+  <main id="mainContent">
+    <p class="loading-message">Loading curriculum...</p>
+  </main>
+
+  <script src="js/api.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
