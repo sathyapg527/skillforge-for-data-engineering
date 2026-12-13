@@ -116,8 +116,8 @@ function showRoadmap() {
     ${AcademyApi.isStatic ? '<div class="dashboard-note"><strong>SkillForge online:</strong> Lessons and knowledge checks work here. Progress is saved only in this browser. To execute SQL and Python labs, download the repository and run the local app.</div>' : ''}
     <section class="dashboard-hero">
       <div class="hero-kicker">Instructor-led course · flexible schedule</div>
-      <h2>Teach the foundations.<br>Build toward the platform.</h2>
-      <p>A guided sequence for teaching data engineering from the beginning: Python and data concepts, SQL from SELECT to joins, then ETL, warehousing, Azure, Fabric, Power BI, governance, and production leadership.</p>
+      <h2>Learn the foundations.<br>Build toward the platform.</h2>
+      <p>A guided sequence for learning data engineering from the beginning: Python and data concepts, SQL from SELECT to joins, then ETL, warehousing, Azure, Fabric, Power BI, governance, and production leadership.</p>
       <div class="hero-actions">
         <button class="btn btn-primary" onclick="resumeLearning()">${startLabel} <span aria-hidden="true">→</span></button>
         <button class="btn" onclick="document.getElementById('classSearch').focus()">Find a class</button>
@@ -137,7 +137,7 @@ function showRoadmap() {
 
     <section class="track-section">
       <div class="section-heading">
-        <div><div class="section-kicker">Class sequence</div><h3>Teach in prerequisite order</h3></div>
+        <div><div class="section-kicker">Class sequence</div><h3>Learn in prerequisite order</h3></div>
         <input id="classSearch" class="track-search" type="search" placeholder="Search classes, skills, or tools…" aria-label="Search class sequence" oninput="filterClasses()">
       </div>
       ${units.map(unit => `
@@ -149,7 +149,7 @@ function showRoadmap() {
         const prerequisiteTitles = lesson.prerequisites.map(id => CLASSES.find(item => item.id === id)?.title).filter(Boolean);
         return `
           <button class="track-card" data-search="${escapeHtml(searchText)}" onclick="selectClass('${lesson.id}')">
-            <div class="track-card-top"><span>Class ${String(lesson.sequence).padStart(2, "0")}</span><span>${isClassDone(lesson.id) ? "Complete" : "Ready to teach"}</span></div>
+            <div class="track-card-top"><span>Class ${String(lesson.sequence).padStart(2, "0")}</span><span>${isClassDone(lesson.id) ? "Complete" : "Ready to learn"}</span></div>
             <h5>${escapeHtml(lesson.title)}</h5>
             <p>${escapeHtml(lesson.summary)}</p>
             <div class="track-card-footer"><span>${prerequisiteTitles.length ? `First: ${escapeHtml(prerequisiteTitles[0])}` : "No prerequisites"}</span><span>Open class →</span></div>
@@ -163,7 +163,7 @@ function showRoadmap() {
       <div id="noClassesFound" class="empty-state" hidden>No classes match that search. Try another skill or topic.</div>
     </section>
 
-    <div class="dashboard-note"><strong>Instructor flow:</strong> Start at Class 1 and use Previous/Next Class to teach the sequence. Each class includes a teaching outline, live-demo pattern, runnable lab, check for understanding, discussion prompt, and pre-reading. You can still open any class to adapt the lesson.</div>
+    <div class="dashboard-note"><strong>Learning flow:</strong> Start at Class 1 and use Previous/Next Class to learn in sequence. Each class includes a learning outline, live-demo pattern, runnable lab, check for understanding, discussion prompt, and pre-reading. You can still open any class to adapt the lesson.</div>
     <div class="dashboard-note secondary"><strong>Local practice:</strong> SQL labs use SQLite; Python labs use the local app's Python process. DAX, T-SQL, NumPy/pandas, and cloud pipeline snippets are reference material unless explicitly labelled as a runnable lab.</div>
   `;
 }
@@ -302,7 +302,7 @@ function renderModule() {
     </div>
 
     <div class="card preread-card">
-      <h3>Pre-read before teaching</h3>
+      <h3>Pre-read before learning</h3>
       <p class="card-intro">Share these short readings ahead of class. Links open in a new tab.</p>
       <ul class="preread-list">${preReadsHtml}</ul>
       <h4 class="subheading">Prerequisites</h4>
